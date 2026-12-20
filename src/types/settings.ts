@@ -4,5 +4,6 @@ export interface SystemSettings {
   renewalPrice: string;
   slaHours: string;
   freeRevisions: string;
+  priceVersion?: number;
   updatedAt: string;
 }

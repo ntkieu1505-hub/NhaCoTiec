@@ -210,7 +210,7 @@ export const PublicLayout: React.FC = () => {
                 </span>
                 <span>•</span>
                 <span>
-                  Giá bán lẻ {systemSettings.basicPrice?.replace(/\.000$|000$/, '') || '59'}k - {systemSettings.premiumPrice?.replace(/\.000$|000$/, '') || '79'}k
+                  Giá bán lẻ {systemSettings.basicPrice?.replace(/\.000$|000$/, '') || '79'}k - {systemSettings.premiumPrice?.replace(/\.000$|000$/, '') || '99'}k
                 </span>
               </div>
 
