@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Icon } from '../../../components/common/Icon';
-import { useOrders } from '../../../mocks/orderStore';
 import { useZaloSupportUrl } from '../../../mocks/cmsStore';
 import { useAuth } from '../../../mocks/authStore';
 
@@ -9,10 +8,6 @@ export const CustomerAccountPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, logout, updateCustomerProfile } = useAuth();
   const zaloUrl = useZaloSupportUrl();
-  const allOrders = useOrders();
-  
-  // Find order strictly belonging to the logged in user
-  const userOrder = user ? allOrders.find((o) => o.userId === user.id) : undefined;
 
   // Customer Profile State - STRICTLY from user profile, never auto-filled from other orders or dummy defaults!
   const [customerName, setCustomerName] = useState(user?.name || '');
@@ -77,35 +72,14 @@ export const CustomerAccountPage: React.FC = () => {
 
   return (
     <div className="flex flex-col w-full text-deep-espresso px-4 py-4 gap-5 pb-20">
-      {/* 1. Sub-Header Navigation: Back to Dashboard */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between -mx-4 px-4 py-2.5 bg-[#4a0d11] text-white shadow-xs">
-          <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-1.5 text-white hover:text-rose-200 text-xs font-medium transition-colors"
-          >
-            <Icon name="arrow_back" className="text-[18px]" />
-            <span>Quay lại Cổng Khách Hàng</span>
-          </Link>
-        </div>
-
-        <div className="flex items-baseline justify-between mt-2">
-          <div>
-            <h1 className="font-serif text-xl font-bold text-deep-espresso">
-              Thông tin đăng nhập
-            </h1>
-            <p className="text-xs text-text-muted mt-0.5">
-              Quản lý thông tin tài khoản và bảo mật mật khẩu cho đơn hàng cưới
-            </p>
-          </div>
-          {userOrder && (
-            <div className="flex items-center px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-delicate">
-              <span className="font-serif text-xs font-bold text-burgundy-wine">
-                #{userOrder.id}
-              </span>
-            </div>
-          )}
-        </div>
+      {/* 1. Heading */}
+      <div className="flex flex-col gap-1">
+        <h1 className="font-serif text-xl font-bold text-deep-espresso">
+          Thông tin đăng nhập
+        </h1>
+        <p className="text-xs text-text-muted">
+          Quản lý thông tin tài khoản và bảo mật mật khẩu của bạn
+        </p>
       </div>
 
       {/* Success / Error Alerts */}
@@ -323,7 +297,7 @@ export const CustomerAccountPage: React.FC = () => {
           <span>Lưu ý bảo mật tài khoản tiệc cưới:</span>
         </div>
         <p className="text-text-muted leading-relaxed text-[11px]">
-          Thông tin đăng nhập được dùng để quản lý đơn hàng, danh sách khách mời RSVP và những lời chúc kỷ niệm. Vui lòng không chia sẻ mật khẩu của bạn cho người lạ.
+          Thông tin đăng nhập được dùng để xem mẫu thiệp bạn đã chọn và quản lý tài khoản Nhà Có Tiệc. Vui lòng không chia sẻ mật khẩu của bạn cho người lạ.
         </p>
         <div className="pt-2 border-t border-border-delicate flex items-center justify-between">
           <span className="text-text-muted text-[11px]">Cần cấp lại mật khẩu gấp?</span>

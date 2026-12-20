@@ -32,7 +32,6 @@ const CheckoutQrPage = lazy(() => import('../features/public/pages/CheckoutQrPag
 // Lazy Loaded Customer Pages
 const CustomerLayout = lazy(() => import('../components/layouts/CustomerLayout').then(m => ({ default: m.CustomerLayout })));
 const CustomerDashboardPage = lazy(() => import('../features/customer/pages/CustomerDashboardPage').then(m => ({ default: m.CustomerDashboardPage })));
-const CustomerOrderDetailPage = lazy(() => import('../features/customer/pages/CustomerOrderDetailPage').then(m => ({ default: m.CustomerOrderDetailPage })));
 const CustomerAccountPage = lazy(() => import('../features/customer/pages/CustomerAccountPage').then(m => ({ default: m.CustomerAccountPage })));
 
 // Lazy Loaded Admin Pages (Heavy CMS & Management panels)
@@ -83,7 +82,7 @@ export const router = createBrowserRouter([
         element: withSuspense(CustomerLayout),
         children: [
           { index: true, element: withSuspense(CustomerDashboardPage) },
-          { path: 'don-hang/:orderId', element: withSuspense(CustomerOrderDetailPage) },
+          { path: 'don-hang/:orderId', element: <Navigate to="/dashboard" replace /> },
           { path: 'thong-tin-dang-nhap', element: withSuspense(CustomerAccountPage) },
         ],
       },
