@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../common/Icon';
 import { useZaloSupportUrl, useCmsContent, getEffectiveHotline } from '../../mocks/cmsStore';
 import { useAuth } from '../../mocks/authStore';
+import { ZaloChatWidget } from '../ZaloChatWidget';
 
 export const CustomerLayout: React.FC = () => {
   const location = useLocation();
@@ -170,6 +171,9 @@ export const CustomerLayout: React.FC = () => {
           </a>
         </span>
       </div>
+
+      {/* Floating Zalo Chat Box */}
+      <ZaloChatWidget />
     </div>
   );
 };

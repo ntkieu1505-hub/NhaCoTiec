@@ -11,6 +11,7 @@ import {
 } from '../../mocks/cmsStore';
 import { useAuth } from '../../mocks/authStore';
 import { useSystemSettings } from '../../mocks/systemSettingsStore';
+import { ZaloChatWidget } from '../ZaloChatWidget';
 
 export const PublicLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -287,7 +288,7 @@ export const PublicLayout: React.FC = () => {
 
       {/* Floating Mobile Simulator Switcher for Admin on Public Pages */}
       {isAdmin && (
-        <div className="fixed bottom-5 right-5 z-40 hidden md:block">
+        <div className="fixed bottom-24 right-5 z-40 hidden md:block">
           <Link
             to={`/admin/tong-quan?view=mobile&preview=${encodeURIComponent(location.pathname)}`}
             className="px-4 py-2.5 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white text-xs font-semibold shadow-xl flex items-center gap-2 transition-all hover:scale-105 active:scale-95 border border-white/20"
@@ -298,6 +299,9 @@ export const PublicLayout: React.FC = () => {
           </Link>
         </div>
       )}
+
+      {/* Floating Zalo Chat Box */}
+      <ZaloChatWidget />
     </div>
   );
 };
