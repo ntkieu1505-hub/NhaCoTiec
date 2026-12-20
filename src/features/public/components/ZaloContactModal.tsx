@@ -25,31 +25,65 @@ export const ZaloContactCard: React.FC<ZaloContactCardProps> = ({
   const zaloDisplayName = cms.settings?.zaloDisplayName || 'Zalo Nhà Có Tiệc';
   const workingHours = cms.contact?.workingHours || cms.footer?.workingHours || '08:30 - 22:00 hàng ngày';
 
+  const defaultMessage = template
+    ? `Mình muốn đặt "${template.name}"`
+    : 'Mình muốn đặt thiệp cưới online';
+
+  const [messageText, setMessageText] = useState(defaultMessage);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
+  const [sentNotice, setSentNotice] = useState(false);
 
-  const suggestedMessage = template
-    ? `Xin chào Nhà Có Tiệc, mình muốn đặt mẫu thiệp "${template.name}" (${formatCurrency(template.price)}).`
-    : 'Xin chào Nhà Có Tiệc, mình muốn được tư vấn và đặt thiệp cưới online.';
+  useEffect(() => {
+    setMessageText(defaultMessage);
+    setCopiedMessage(false);
+    setSentNotice(false);
+  }, [defaultMessage]);
 
-  const handleCopyPhone = async () => {
+  const copyToClipboard = (text: string): boolean => {
     try {
-      await navigator.clipboard.writeText(zaloPhone.replace(/\s+/g, ''));
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok || Boolean(navigator.clipboard?.writeText);
     } catch {
-      setCopiedPhone(false);
+      return false;
     }
   };
 
-  const handleCopyMessage = async () => {
-    try {
-      await navigator.clipboard.writeText(suggestedMessage);
+  const handleCopyPhone = () => {
+    const ok = copyToClipboard(zaloPhone.replace(/\s+/g, ''));
+    if (ok) {
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
+    }
+  };
+
+  const handleCopyMessage = () => {
+    const text = messageText.trim() || defaultMessage;
+    const ok = copyToClipboard(text);
+    if (ok) {
       setCopiedMessage(true);
       setTimeout(() => setCopiedMessage(false), 2500);
-    } catch {
-      setCopiedMessage(false);
     }
+  };
+
+  const handleSendToZalo = () => {
+    const text = messageText.trim() || defaultMessage;
+    copyToClipboard(text);
+    setCopiedMessage(true);
+    setSentNotice(true);
+    setTimeout(() => setCopiedMessage(false), 3000);
   };
 
   return (
@@ -158,29 +192,46 @@ export const ZaloContactCard: React.FC<ZaloContactCardProps> = ({
           </div>
         </div>
 
-        {/* Template quick message copy */}
-        {template && (
-          <div className="p-3 rounded-xl bg-surface-subtle/60 border border-border-delicate flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-deep-espresso">
-                Tin nhắn gợi ý gửi qua Zalo:
-              </span>
-              <button
-                type="button"
-                onClick={handleCopyMessage}
-                className={`text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0 ${
-                  copiedMessage ? 'text-emerald-700' : 'text-burgundy-wine hover:text-[#851622]'
-                }`}
-              >
-                <Icon name={copiedMessage ? 'check' : 'content_copy'} className="text-[14px]" />
-                <span>{copiedMessage ? 'Đã sao chép' : 'Sao chép nội dung'}</span>
-              </button>
-            </div>
-            <p className="text-[11px] text-text-muted italic bg-surface-card rounded-lg px-3 py-2 border border-border-delicate/70 leading-relaxed">
-              &ldquo;{suggestedMessage}&rdquo;
-            </p>
+        {/* Pre-filled Message Box + Send via Zalo */}
+        <div className="p-3.5 rounded-xl bg-surface-subtle/70 border border-border-delicate flex flex-col gap-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="zalo-order-message"
+              className="text-[11px] font-semibold text-deep-espresso"
+            >
+              Nội dung tin nhắn gửi Zalo:
+            </label>
+            <button
+              type="button"
+              onClick={handleCopyMessage}
+              className={`text-[11px] font-semibold flex items-center gap-1 transition-colors shrink-0 ${
+                copiedMessage ? 'text-emerald-700' : 'text-burgundy-wine hover:text-[#851622]'
+              }`}
+            >
+              <Icon name={copiedMessage ? 'check' : 'content_copy'} className="text-[14px]" />
+              <span>{copiedMessage ? 'Đã sao chép' : 'Sao chép'}</span>
+            </button>
           </div>
-        )}
+          <textarea
+            id="zalo-order-message"
+            rows={2}
+            value={messageText}
+            onChange={(e) => {
+              setMessageText(e.target.value);
+              if (sentNotice) setSentNotice(false);
+            }}
+            className="w-full rounded-lg bg-surface-card px-3 py-2 text-xs font-medium text-deep-espresso border border-border-delicate focus:outline-none focus:ring-1 focus:ring-burgundy-wine focus:border-burgundy-wine resize-none leading-relaxed"
+          />
+          <p className="text-[10.5px] text-text-muted leading-snug">
+            Khi bấm <strong>Gửi qua Zalo</strong>, nội dung trên sẽ được tự động sao chép để anh/chị chỉ cần dán (Ctrl+V / giữ &amp; Dán) vào khung chat Zalo và gửi.
+          </p>
+          {sentNotice && (
+            <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium flex items-start gap-1.5">
+              <Icon name="check_circle" className="text-[15px] text-emerald-600 shrink-0 mt-0.5" />
+              <span>Đã sao chép tin nhắn! Hãy dán vào khung chat Zalo để gửi ngay cho Nhà Có Tiệc.</span>
+            </div>
+          )}
+        </div>
 
         {/* Primary CTA */}
         <div className="flex flex-col gap-2 pt-1">
@@ -188,10 +239,11 @@ export const ZaloContactCard: React.FC<ZaloContactCardProps> = ({
             href={zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleSendToZalo}
             className="w-full h-11 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-rose-950/20 active:scale-95 transition-all"
           >
-            <Icon name="chat" className="text-[19px]" />
-            <span>Nhắn tin Zalo Nhà Có Tiệc ngay</span>
+            <Icon name="send" className="text-[18px]" />
+            <span>Gửi qua Zalo</span>
           </a>
           {onClose && (
             <button
