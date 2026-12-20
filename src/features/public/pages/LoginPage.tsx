@@ -132,7 +132,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {/* Order Redirect Requirement Notice */}
-        {redirectUrl && (redirectUrl.includes('/dat-thiep') || redirectUrl.includes('/thanh-toan')) && (
+        {redirectUrl && redirectUrl.includes('/thanh-toan') && (
           <div className="p-3.5 rounded-xl bg-[#63141a]/5 border border-burgundy-wine/20 flex items-start gap-3 text-xs text-deep-espresso">
             <div className="w-7 h-7 rounded-full bg-burgundy-wine/10 text-burgundy-wine flex items-center justify-center shrink-0 mt-0.5">
               <Icon name="lock" className="text-[16px]" />

@@ -60,13 +60,13 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'mau-thiep', element: withSuspense(TemplatesPage) },
       { path: 'mau-thiep/:slug', element: withSuspense(TemplateDetailPage) },
+      { path: 'dat-thiep/:slug', element: withSuspense(OrderWeddingInfoPage) },
       { path: 'lien-he', element: withSuspense(ContactPage) },
       { path: 'dang-nhap', element: withSuspense(LoginPage) },
       { path: 'dang-ky', element: withSuspense(RegisterPage) },
       {
         element: <CustomerRoute />,
         children: [
-          { path: 'dat-thiep/:slug', element: withSuspense(OrderWeddingInfoPage) },
           { path: 'thanh-toan/:orderId', element: withSuspense(CheckoutQrPage) },
         ],
       },

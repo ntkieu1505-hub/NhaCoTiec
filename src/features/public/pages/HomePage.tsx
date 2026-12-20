@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../../components/common/Icon';
 import { usePublicTemplates } from '../../../mocks/templateStore';
 import { useCmsContent } from '../../../mocks/cmsStore';
 import { formatCurrency } from '../../../utils/formatters';
+import { Template } from '../../../types/template';
+import { ZaloContactModal } from '../components/ZaloContactModal';
 
 export const HomePage: React.FC = () => {
   const publicTemplates = usePublicTemplates();
   const cms = useCmsContent();
+  const [selectedTemplateForZalo, setSelectedTemplateForZalo] = useState<Template | null>(null);
 
   // Lọc chỉ những mẫu thiệp được ghim lên trang chủ (chỉ lấy mẫu có cờ isPinned === true)
   const pinnedTemplates = publicTemplates
@@ -219,13 +222,14 @@ export const HomePage: React.FC = () => {
                       <Icon name="visibility" className="text-[16px]" />
                       <span>Xem mẫu</span>
                     </Link>
-                    <Link
-                      to={`/mau-thiep/${template.slug}`}
-                      className="flex-1 h-9 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTemplateForZalo(template)}
+                      className="flex-1 h-9 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer"
                     >
-                      <Icon name="shopping_bag" className="text-[16px]" />
+                      <Icon name="chat" className="text-[16px]" />
                       <span>Chọn mẫu</span>
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -500,6 +504,13 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Zalo Contact Modal */}
+      <ZaloContactModal
+        isOpen={Boolean(selectedTemplateForZalo)}
+        onClose={() => setSelectedTemplateForZalo(null)}
+        template={selectedTemplateForZalo}
+      />
     </div>
   );
 };

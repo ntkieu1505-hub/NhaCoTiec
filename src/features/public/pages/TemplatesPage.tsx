@@ -4,14 +4,12 @@ import { Icon } from '../../../components/common/Icon';
 import { usePublicTemplates } from '../../../mocks/templateStore';
 import { formatCurrency } from '../../../utils/formatters';
 import { Template } from '../../../types/template';
-import { OrderFormModal } from '../components/OrderFormModal';
-import { useAuth } from '../../../mocks/authStore';
+import { ZaloContactModal } from '../components/ZaloContactModal';
 
 export const TemplatesPage: React.FC = () => {
-  const { isAuthenticated } = useAuth();
   const publicTemplates = usePublicTemplates();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTemplateForOrder, setSelectedTemplateForOrder] = useState<Template | null>(null);
+  const [selectedTemplateForZalo, setSelectedTemplateForZalo] = useState<Template | null>(null);
 
   const filtered = useMemo(() => {
     return publicTemplates.filter((t) => {
@@ -133,17 +131,14 @@ export const TemplatesPage: React.FC = () => {
                   <Icon name="visibility" className="text-[17px]" />
                   <span>Xem chi tiết</span>
                 </Link>
-                <Link
-                  to={
-                    isAuthenticated
-                      ? `/dat-thiep/${template.slug}`
-                      : `/dang-nhap?redirect=${encodeURIComponent(`/dat-thiep/${template.slug}`)}`
-                  }
-                  className="flex-1 h-10 rounded-full bg-[#63141a] hover:bg-deep-espresso text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all"
+                <button
+                  type="button"
+                  onClick={() => setSelectedTemplateForZalo(template)}
+                  className="flex-1 h-10 rounded-full bg-[#63141a] hover:bg-deep-espresso text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer"
                 >
-                  <Icon name="shopping_bag" className="text-[17px]" />
+                  <Icon name="chat" className="text-[17px]" />
                   <span>Chọn mẫu này</span>
-                </Link>
+                </button>
               </div>
             </div>
           </article>
@@ -151,14 +146,12 @@ export const TemplatesPage: React.FC = () => {
       </div>
       )}
 
-      {/* Mandatory Pre-checkout Order Information Modal */}
-      {selectedTemplateForOrder && (
-        <OrderFormModal
-          isOpen={Boolean(selectedTemplateForOrder)}
-          onClose={() => setSelectedTemplateForOrder(null)}
-          template={selectedTemplateForOrder}
-        />
-      )}
+      {/* Zalo Contact Modal */}
+      <ZaloContactModal
+        isOpen={Boolean(selectedTemplateForZalo)}
+        onClose={() => setSelectedTemplateForZalo(null)}
+        template={selectedTemplateForZalo}
+      />
     </div>
   );
 };

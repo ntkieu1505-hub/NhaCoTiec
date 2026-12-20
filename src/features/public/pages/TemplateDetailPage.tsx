@@ -4,18 +4,16 @@ import { Icon } from '../../../components/common/Icon';
 import { usePublicTemplates } from '../../../mocks/templateStore';
 import { useZaloSupportUrl } from '../../../mocks/cmsStore';
 import { formatCurrency } from '../../../utils/formatters';
-import { OrderFormModal } from '../components/OrderFormModal';
-import { useAuth } from '../../../mocks/authStore';
+import { ZaloContactModal } from '../components/ZaloContactModal';
 
 export const TemplateDetailPage: React.FC = () => {
-  const { isAuthenticated } = useAuth();
   const zaloUrl = useZaloSupportUrl();
   const { slug } = useParams<{ slug: string }>();
   const templates = usePublicTemplates();
   const template = slug ? templates.find((t) => t.slug === slug) : templates[0];
 
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isZaloModalOpen, setIsZaloModalOpen] = useState(false);
 
   if (!template) {
     return (
@@ -220,38 +218,33 @@ export const TemplateDetailPage: React.FC = () => {
 
           {/* Primary CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-            <Link
-              to={
-                isAuthenticated
-                  ? `/dat-thiep/${template.slug}`
-                  : `/dang-nhap?redirect=${encodeURIComponent(`/dat-thiep/${template.slug}`)}`
-              }
-              className="w-full sm:flex-1 h-12 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white font-label-md text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-rose-950/20 active:scale-95 transition-all"
+            <button
+              type="button"
+              onClick={() => setIsZaloModalOpen(true)}
+              className="w-full sm:flex-1 h-12 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white font-label-md text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-rose-950/20 active:scale-95 transition-all cursor-pointer"
             >
-              <Icon name="shopping_bag" className="text-[20px]" />
+              <Icon name="chat" className="text-[20px]" />
               <span>Chọn mẫu này • {formatCurrency(template.price)}</span>
-            </Link>
+            </button>
             <a
               href={zaloUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto h-12 px-6 rounded-full bg-surface-card hover:bg-surface-subtle text-deep-espresso border border-border-delicate font-label-md text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs"
             >
-              <Icon name="chat" className="text-[18px] text-gold-foil" />
+              <Icon name="support_agent" className="text-[18px] text-gold-foil" />
               <span>Tư vấn Zalo 24/7</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Mandatory Pre-checkout Order Information Modal */}
-      {isOrderModalOpen && (
-        <OrderFormModal
-          isOpen={isOrderModalOpen}
-          onClose={() => setIsOrderModalOpen(false)}
-          template={template}
-        />
-      )}
+      {/* Zalo Contact Modal */}
+      <ZaloContactModal
+        isOpen={isZaloModalOpen}
+        onClose={() => setIsZaloModalOpen(false)}
+        template={template}
+      />
     </div>
   );
 };
