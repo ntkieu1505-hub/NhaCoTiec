@@ -223,7 +223,7 @@ export const ZaloContactCard: React.FC<ZaloContactCardProps> = ({
             className="w-full rounded-lg bg-surface-card px-3 py-2 text-xs font-medium text-deep-espresso border border-border-delicate focus:outline-none focus:ring-1 focus:ring-burgundy-wine focus:border-burgundy-wine resize-none leading-relaxed"
           />
           <p className="text-[10.5px] text-text-muted leading-snug">
-            Khi bấm <strong>Gửi qua Zalo</strong>, nội dung trên sẽ được tự động sao chép để anh/chị chỉ cần dán (Ctrl+V / giữ &amp; Dán) vào khung chat Zalo và gửi.
+            Khi bấm <strong>Liên hệ qua Zalo</strong>, nội dung trên sẽ được tự động sao chép để anh/chị chỉ cần dán (Ctrl+V / giữ &amp; Dán) vào khung chat Zalo và gửi.
           </p>
           {sentNotice && (
             <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium flex items-start gap-1.5">
@@ -242,8 +242,8 @@ export const ZaloContactCard: React.FC<ZaloContactCardProps> = ({
             onClick={handleSendToZalo}
             className="w-full h-11 rounded-full bg-burgundy-wine hover:bg-[#851622] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-md shadow-rose-950/20 active:scale-95 transition-all"
           >
-            <Icon name="send" className="text-[18px]" />
-            <span>Gửi qua Zalo</span>
+            <Icon name="chat" className="text-[18px]" />
+            <span>Liên hệ qua Zalo</span>
           </a>
           {onClose && (
             <button
